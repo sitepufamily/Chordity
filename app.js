@@ -9,7 +9,7 @@ function beep(t,f,len,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.f
 /* Tab */
 const tabs=['metronom','tuner','timer','perpustakaan','tambah','chord','scale','acara'];
 let curTab=null,swT=0;
-function movePill(n,instant){const b=document.querySelector('nav button[data-t="'+n+'"]'),p=$('pill'),nv=b&&b.parentElement;if(!b)return;if(instant)p.classList.add('nt');p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+b.offsetLeft+'px)';if(instant){p.offsetWidth;p.classList.remove('nt')}try{nv.scrollTo({left:b.offsetLeft-(nv.clientWidth-b.offsetWidth)/2,behavior:instant?'auto':'smooth'})}catch(e){}}
+function movePill(n,instant){const b=document.querySelector('nav button[data-t="'+n+'"]'),p=$('pill');if(!b)return;if(instant)p.classList.add('nt');p.style.height=b.offsetHeight+'px';p.style.transform='translateY('+b.offsetTop+'px)';if(instant){p.offsetWidth;p.classList.remove('nt')}}
 function swap(n){const first=curTab===null,from=curTab,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(first||from===n||rm){tabs.forEach(t=>$(t).classList.remove('out'));tabs.forEach(t=>$(t).classList.toggle('on',t===n));curTab=n;window.lifeTab&&lifeTab(tabs.indexOf(n));return}
 const dir=tabs.indexOf(n)>tabs.indexOf(from)?1:-1,el=$(n),old=$(from);
@@ -19,7 +19,7 @@ clearTimeout(old._t);el.style.setProperty('--dir',dir);old.style.setProperty('--
 el.scrollTop=0;old.classList.remove('on');old.classList.add('out');
 el.classList.remove('out','on');void el.offsetWidth;el.classList.add('on');
 old._t=setTimeout(()=>{old.classList.remove('out');old.style.removeProperty('--ox')},320)}
-function show(n){if(!tabs.includes(n))n='metronom';const was=curTab===null;swap(n);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===n));movePill(n,was);if(n!=='tuner')stopTuner();if(n==='acara')renderEv();if(n==='scale')renderScale()}
+function show(n){if(!tabs.includes(n))n='metronom';const was=curTab===null;swap(n);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===n));movePill(n,was);if(n!=='tuner')stopTuner();if(n==='acara')renderEv();if(n==='scale')renderScale();window.menuSync&&menuSync(n)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1),n=tabs.includes(h)?h:'metronom';if(n!==curTab)show(n)});
 /* Geser jari: kartu mengikuti jari, lalu lanjut atau memantul balik */

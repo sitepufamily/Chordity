@@ -20,20 +20,9 @@
 <body>
 <div id="life" aria-hidden="true"><div class="bgw"><div class="bg"></div></div><div class="haze"></div><canvas id="lifefx"></canvas><div class="shade"></div><div class="beat"></div><div class="spot"></div></div>
 <main>
-<h1>Chordity</h1>
+<header id="top"><button id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="side"><span class="mb" aria-hidden="true"><i></i><i></i><i></i></span></button><h1>Chordity</h1><span id="crumb" aria-hidden="true"></span></header>
 <div id="greet" aria-live="off"><span></span></div>
-<div class="acct" id="acct" hidden><span id="who"></span><span id="sst"></span><span id="ver" style="opacity:.55;font-size:11px">v34</span><button class="btn sm" id="out" type="button">Keluar</button></div>
-<nav role="tablist">
-<i id="pill" aria-hidden="true"></i>
-<button role="tab" data-t="metronom">Metronom</button>
-<button role="tab" data-t="tuner">Tuner</button>
-<button role="tab" data-t="timer">Timer</button>
-<button role="tab" data-t="perpustakaan">Lagu</button>
-<button role="tab" data-t="tambah">Tambah</button>
-<button role="tab" data-t="chord">Chord</button>
-<button role="tab" data-t="scale">Scale</button>
-<button role="tab" data-t="acara">Acara</button>
-</nav>
+<div class="acct" id="acct" hidden><span id="who"></span><span id="sst"></span><span id="ver" style="opacity:.55;font-size:11px">v36</span><button class="btn sm" id="out" type="button">Keluar</button></div>
 <div id="deck">
 <section id="metronom" class="two">
 <div class="pl"><div class="stage"><div id="arm"></div><div class="base"></div></div>
@@ -143,6 +132,26 @@
 </section>
 </div>
 </main>
+<div id="scrim"></div>
+<aside id="side" aria-label="Menu utama" aria-hidden="true">
+<div class="sh"><i class="dot" aria-hidden="true"></i><span class="sl">Chordity</span><small>v36</small><button id="sclose" type="button" aria-label="Tutup menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<nav role="tablist" aria-orientation="vertical">
+<i id="pill" aria-hidden="true"></i>
+<small class="sg" aria-hidden="true">Latihan</small>
+<button role="tab" data-t="metronom" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8l-2.2-16h-3.6L8 21z"/><path d="M12 16.5L16.5 7"/><path d="M6 21h12"/></svg><span>Metronom</span></button>
+<button role="tab" data-t="tuner" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5.5"/><circle cx="12" cy="17" r="1.2"/></svg><span>Tuner</span></button>
+<button role="tab" data-t="timer" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8"/><path d="M9.5 2.5h5"/></svg><span>Timer</span></button>
+<small class="sg" aria-hidden="true">Perpustakaan</small>
+<button role="tab" data-t="perpustakaan" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Lagu</span></button>
+<button role="tab" data-t="tambah" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Tambah</span></button>
+<small class="sg" aria-hidden="true">Belajar</small>
+<button role="tab" data-t="chord" style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 9.3h12M6 14.6h12M6 20h12M7 4v16M12 4v16M17 4v16"/><circle cx="9.5" cy="11.9" r="1.5" fill="currentColor"/><circle cx="14.5" cy="17.3" r="1.5" fill="currentColor"/></svg><span>Chord</span></button>
+<button role="tab" data-t="scale" style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7.5" cy="12" r="1.7" fill="currentColor"/><circle cx="13.5" cy="7" r="1.7" fill="currentColor"/><circle cx="17" cy="17" r="1.7" fill="currentColor"/></svg><span>Scale</span></button>
+<small class="sg" aria-hidden="true">Panggung</small>
+<button role="tab" data-t="acara" style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.2"/><path d="M3 10.2h18M8 3v4M16 3v4"/><path d="M8 14.5h3"/></svg><span>Acara</span></button>
+</nav>
+<div class="sf">Tekan <b>M</b> untuk membuka menu, <b>Esc</b> atau geser ke kiri untuk menutup.</div>
+</aside>
 
 <div id="auth" hidden role="dialog" aria-label="Masuk ke Chordity">
 <div class="acard">
@@ -170,6 +179,7 @@
 <script src="sync.js"></script>
 <script src="auth.js"></script>
 <script src="effects.js"></script>
+<script src="menu.js"></script>
 <script src="pwa.js"></script>
 </body>
 </html>

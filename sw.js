@@ -1,5 +1,5 @@
-const CACHE = 'chordity-v35';
-const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'library.js', 'pdf.js', 'sync.js', 'auth.js', 'effects.js', 'pwa.js', 'config.js', 'manifest.webmanifest', 'bg.jpg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const CACHE = 'chordity-v36';
+const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'library.js', 'pdf.js', 'sync.js', 'auth.js', 'effects.js', 'menu.js', 'pwa.js', 'config.js', 'manifest.webmanifest', 'bg.jpg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
