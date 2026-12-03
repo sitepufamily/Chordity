@@ -139,6 +139,6 @@ const css=document.createElement('style');css.textContent='#tabgen{padding:4px 2
 +'.tgsys,.tgl{position:relative;margin:10px 0;padding:8px 10px;border-radius:14px;background:rgba(127,127,127,.12);overflow-x:auto}.tgsys{cursor:pointer}.tgh{font-size:13px;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.tgh small{opacity:.7}.tgh .btn{margin-left:auto}.tgh2{display:flex;gap:8px;align-items:center;margin:18px 0 6px}'
 +'.tgw{position:relative;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;width:max-content}.tgw pre,.tgl pre{margin:0;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre}.tgcur{position:absolute;top:0;bottom:0;width:4ch;background:rgba(91,75,232,.3);border-radius:4px;pointer-events:none;display:none;transition:left .06s}';
 document.head.appendChild(css);
-window.tgShow=()=>{if(!M||!$('tgout').innerHTML)full();else render()};window.tgStop=stop;
+window.tgShow=()=>full();window.tgStop=stop;
 addEventListener('resize',()=>{if(M&&curTab==='tabgen'&&!P)$('tgout').innerHTML=view()});
 })();
