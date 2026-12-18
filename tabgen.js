@@ -107,16 +107,16 @@ function playLick(i){const k=cfg.lt,c=lickCells(k,LK[k][i][1],M.tn,M.mn),ev=[];a
 /* UI */
 function ui(){const s=songs.filter(hasCh),P=(a,t,on,x)=>'<button class="btn sm" type="button" data-a="'+a+'" aria-pressed="'+!!on+'"'+(x||'')+'>'+t+'</button>',
 O=(a,v)=>a.map(x=>'<option value="'+x[0]+'"'+(x[0]==v?' selected':'')+'>'+x[1]+'</option>').join('');
-$('tgui').innerHTML='<div class="tgc"><select id="tgs" aria-label="Lagu">'+O(s.map(x=>[x.id,esc(x.t)]).concat([[0,'✎ Progresi manual']]),cfg.sid)+'</select>'
+$('tgui').innerHTML='<div class="pn"><div class="pt">Pengaturan tab</div><div class="tgc"><select id="tgs" aria-label="Lagu">'+O(s.map(x=>[x.id,esc(x.t)]).concat([[0,'✎ Progresi manual']]),cfg.sid)+'</select>'
 +'<select id="tgk" aria-label="Nada">'+O([[-1,'Nada asli']].concat(KL.map((n,i)=>[i,'Nada '+n])),cfg.key)+'</select>'
 +'<select id="tgst" aria-label="Gaya">'+O([['pop','Pop'],['rock','Rock'],['balada','Balada'],['funk','Funk']],cfg.sty)+'</select>'
 +'<select id="tglv" aria-label="Tingkat">'+O([[0,'Mudah'],[1,'Sedang'],[2,'Susah']],cfg.lv)+'</select></div>'
 +(cfg.sid?'':'<div class="tgc"><textarea id="tgm" rows="2" aria-label="Progresi chord" placeholder="mis. Am F C G">'+esc(cfg.man)+'</textarea></div>')
-+'<div class="tgc">'+P('i:g','Gitar',cfg.ins.g)+P('i:k','Keyboard',cfg.ins.k)+P('i:b','Bass',cfg.ins.b)+P('fill','Lick fill',cfg.fill)+P('num','Not angka',cfg.num)+P('clk','Klik',cfg.clk)+P('loop','Ulang',cfg.loop)+'</div>'
++'<div class="tgc seg">'+P('i:g','Gitar',cfg.ins.g)+P('i:k','Keyboard',cfg.ins.k)+P('i:b','Bass',cfg.ins.b)+P('fill','Lick fill',cfg.fill)+P('num','Not angka',cfg.num)+P('clk','Klik',cfg.clk)+P('loop','Ulang',cfg.loop)+'</div>'
 +'<div class="tgc"><button class="btn sm" type="button" data-a="bp" data-d="-5">−5</button><input id="tgb" type="number" min="40" max="220" aria-label="Tempo" style="width:68px" value="'+M.bpm+'"><button class="btn sm" type="button" data-a="bp" data-d="5">+5</button>'
 +'<button class="btn main" id="tgplay" type="button" data-a="pl">▶ Putar</button><button class="btn sm" type="button" data-a="sd">🎲 Variasi baru</button><button class="btn sm" type="button" data-a="cp">Salin</button><button class="btn sm" type="button" data-a="dl">Unduh .txt</button></div>'
-+'<div class="sub" id="tgst2"></div><div id="tgout"></div>'
-+'<h3 class="tgh2">Lick '+P('lt:g','Gitar',cfg.lt==='g')+P('lt:b','Bass',cfg.lt==='b')+'</h3><div id="tgl"></div>'}
++'</div><div class="sub l" id="tgst2"></div><div id="tgout"></div>'
++'<h3 class="tgh2">Perpustakaan lick '+P('lt:g','Gitar',cfg.lt==='g')+P('lt:b','Bass',cfg.lt==='b')+'</h3><div id="tgl"></div>'}
 function render(){stop();build();$('tgout').innerHTML=view();$('tgl').innerHTML=licksView();const n=M.bars.length;
 $('tgst2').textContent=n?n+' birama · ±'+Math.round(n*4*60/M.bpm)+' dtk · nada '+KL[M.tn]+(M.mn?' minor':' mayor')+' · ketuk blok tab untuk memutar dari sana':''}
 function full(){const s=songs.filter(hasCh);if(cfg.sid<0||(cfg.sid>0&&!songs.find(x=>x.id===cfg.sid)))cfg.sid=s.length?s[0].id:0;build();ui();render()}
@@ -135,10 +135,7 @@ else if(a==='dl'){const u=URL.createObjectURL(new Blob([text()],{type:'text/plai
 save();ui();render()};
 U.onchange=e=>{const t=e.target;if(t.id==='tgs'){cfg.sid=+t.value;cfg.key=-1;cfg.bpm=0}else if(t.id==='tgk')cfg.key=+t.value;else if(t.id==='tgst')cfg.sty=t.value;else if(t.id==='tglv')cfg.lv=+t.value;
 else if(t.id==='tgb')cfg.bpm=Math.max(40,Math.min(220,+t.value||90));else if(t.id==='tgm')cfg.man=t.value||'Am F C G';else return;save();ui();render()};
-const css=document.createElement('style');css.textContent='#tabgen{padding:4px 2px 24px}.tgc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.tgc select,.tgc input,.tgc textarea{font:inherit;padding:7px 9px;border-radius:10px;border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.1);color:inherit;max-width:100%}.tgc textarea{width:100%}'
-+'.tgsys,.tgl{position:relative;margin:10px 0;padding:8px 10px;border-radius:14px;background:rgba(127,127,127,.12);overflow-x:auto}.tgsys{cursor:pointer}.tgh{font-size:13px;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.tgh small{opacity:.7}.tgh .btn{margin-left:auto}.tgh2{display:flex;gap:8px;align-items:center;margin:18px 0 6px}'
-+'.tgw{position:relative;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;width:max-content}.tgw pre,.tgl pre{margin:0;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre}.tgcur{position:absolute;top:0;bottom:0;width:4ch;background:rgba(91,75,232,.3);border-radius:4px;pointer-events:none;display:none;transition:left .06s}';
-document.head.appendChild(css);
+
 window.tgShow=()=>full();window.tgStop=stop;
 addEventListener('resize',()=>{if(M&&curTab==='tabgen'&&!P)$('tgout').innerHTML=view()});
 })();

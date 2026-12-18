@@ -69,9 +69,9 @@ else n.forEach((m,j)=>snd(m,t+j*(st.i==='keys'&&gap<.1?0:gap),st.i==='keys'?1.6:
 /* Pasang UI */
 const ct=$('ct');ct.innerHTML='';T.forEach(t=>ct.add(new Option(t[1],t[0])));
 const sel=$('cr');[...sel.options].forEach((o,i)=>{o.textContent=SH[i]});
-$('cd').insertAdjacentHTML('beforebegin','<div class="row" id="cins" style="flex-wrap:wrap;justify-content:center"></div>');
-$('cmsg').insertAdjacentHTML('afterend','<div class="row" id="cpos" style="flex-wrap:wrap;justify-content:center"></div>');
-$('cn').insertAdjacentHTML('beforebegin','<div class="row"><input id="cq" placeholder="Cari akor: F#m7b5, Bbmaj9, C6/9…" aria-label="Cari akor" style="min-width:0;flex:1"></div>');
+$('cd').insertAdjacentHTML('beforebegin','<div class="row seg" id="cins"></div>');
+$('cmsg').insertAdjacentHTML('afterend','<div class="row seg" id="cpos"></div>');
+$('cn').insertAdjacentHTML('beforebegin','<div class="row"><input id="cq" placeholder="Cari akor: F#m7b5, Bbmaj9, C6/9…" aria-label="Cari akor" ></div>');
 $('cplay').insertAdjacentHTML('afterend','<button class="btn" id="carp" type="button">Arpeggio</button>');
 sel.onchange=ct.onchange=()=>{st.p=0;sv();draw()};
 $('cins').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.i=b.dataset.i;st.p=0;sv();draw()};
