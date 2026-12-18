@@ -5,6 +5,7 @@ const MAJP=[0,2,4,7,9],MINP=[0,3,5,7,10],MAJS=[0,2,4,5,7,9,11],MINS=[0,2,3,5,7,8
 const IV={'':[0,4,7],m:[0,3,7],dim:[0,3,6],aug:[0,4,8],sus:[0,5,7],7:[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11]};
 const NM=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],DG=['1','b2','2','b3','3','4','#4','5','b6','6','b7','7'];
 const cfg=Object.assign({sid:-1,key:-1,sty:'pop',lv:1,ins:{g:1,k:1,b:1},fill:1,num:0,loop:0,clk:0,seed:1,man:'Am F C G Am F G E',bpm:0,lt:'g'},store.get('rl-tg',{}));
+if(!cfg.ins||typeof cfg.ins!=='object')cfg.ins={g:1,k:1,b:1};if(!(cfg.ins.g||cfg.ins.k||cfg.ins.b))cfg.ins={g:1,k:1,b:1};if(!['pop','rock','balada','funk'].includes(cfg.sty))cfg.sty='pop';cfg.lv=[0,1,2].includes(+cfg.lv)?+cfg.lv:1;cfg.seed=Math.max(1,Math.floor(+cfg.seed)||1);cfg.key=Number.isInteger(+cfg.key)?+cfg.key:-1;cfg.man=typeof cfg.man==='string'&&cfg.man.trim()?cfg.man:'Am F C G';cfg.lt=cfg.lt==='b'?'b':'g';cfg.bpm=+cfg.bpm>0?+cfg.bpm:0;['fill','num','clk','loop'].forEach(k=>cfg[k]=cfg[k]?1:0);
 const save=()=>store.set('rl-tg',cfg),mod=(a,n)=>((a%n)+n)%n;
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hash=s=>{let h=7;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -136,6 +137,6 @@ save();ui();render()};
 U.onchange=e=>{const t=e.target;if(t.id==='tgs'){cfg.sid=+t.value;cfg.key=-1;cfg.bpm=0}else if(t.id==='tgk')cfg.key=+t.value;else if(t.id==='tgst')cfg.sty=t.value;else if(t.id==='tglv')cfg.lv=+t.value;
 else if(t.id==='tgb')cfg.bpm=Math.max(40,Math.min(220,+t.value||90));else if(t.id==='tgm')cfg.man=t.value||'Am F C G';else return;save();ui();render()};
 
-window.tgShow=()=>full();window.tgStop=stop;
+window.tgShow=()=>{try{full()}catch(e){const u=$('tgui');u.innerHTML='<div class="pn"><div class="pt">Terjadi kesalahan</div><div class="sub l">'+esc(String(e&&e.message||e))+'</div><button class="btn sm" id="tgrst" type="button">Atur ulang setelan</button></div>';$('tgrst').onclick=()=>{try{localStorage.removeItem('rl-tg')}catch(_){}location.reload()}}};window.tgStop=stop;
 addEventListener('resize',()=>{if(M&&curTab==='tabgen'&&!P)$('tgout').innerHTML=view()});
 })();

@@ -1,6 +1,8 @@
 /* Chordity — Band Stage: chord & lirik panggung, multitrack, click/cue split, vamp loop, pemisah track, transpose & tempo, setlist, rekam */
 (()=>{
 const cfg=Object.assign({sid:0,set:[],T:100,s:0,split:1,clk:1,cue:1,say:0,off:0,bpm:0},store.get('rl-stg',{}));
+const nm=(v,d,a,b)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):d};
+cfg.set=Array.isArray(cfg.set)?cfg.set.filter(x=>x!=null):[];cfg.T=nm(cfg.T,100,50,100);cfg.s=Math.round(nm(cfg.s,0,-6,6));cfg.off=nm(cfg.off,0,0,3600);cfg.bpm=nm(cfg.bpm,0,0,220);cfg.sid=cfg.sid||0;['split','clk','cue','say'].forEach(k=>cfg[k]=cfg[k]?1:0);
 const sv=()=>store.set('rl-stg',cfg),mod=(a,n)=>((a%n)+n)%n,song=()=>songs.find(x=>x.id===cfg.sid),bpm=()=>cfg.bpm||(song()&&song().b)||90;
 const db=new Promise(r=>{try{const q=indexedDB.open('chordity-stage',1);q.onupgradeneeded=()=>q.result.createObjectStore('t',{keyPath:'k'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 const dbx=async(m,...a)=>{const d=await db;if(!d)return;return new Promise(r=>{const q=d.transaction('t',m==='getAll'?'readonly':'readwrite').objectStore('t')[m](...a);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
@@ -94,5 +96,5 @@ U.onchange=async e=>{const t=e.target;if(t.id==='sts')pick(+t.value);else if(t.i
 else if(t.id==='stm'){if(t.files[0]){await dbx('put',{k:'model',sid:-1,blob:t.files[0]});say('Model AI tersimpan: '+t.files[0].name+'. Tekan “AI” pada sebuah track.')}}else if(t.id==='stf'){say('Mengimpor audio…');for(const f of t.files)try{await addTrack(f.name.replace(/\.[^.]+$/,''),f)}catch(x){say('Gagal membaca '+f.name)}await proc()}};
 addEventListener('keydown',e=>{if(!$('stage').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='l'){loopOn();e.preventDefault()}else if(k==='v'){loopOff();e.preventDefault()}else if(k===' '){U.querySelector('[data-a=pl]').click();e.preventDefault()}});
 
-window.stShow=()=>{if(!U.innerHTML||!song()){const f=songs[0];if(!cfg.sid&&f)cfg.sid=f.id;ui();load()}else{ui()}};window.stStop=()=>{};
+window.stShow=()=>{try{if(!U.innerHTML||!song()||!U.querySelector('#stplay')){const f=songs[0];if(!song()&&f)cfg.sid=f.id;ui();load().catch(e=>say('Gagal memuat track: '+e.message))}else{ui()}}catch(e){const u=$('stui');u.innerHTML='<div class="pn"><div class="pt">Terjadi kesalahan</div><div class="sub l">'+esc(String(e&&e.message||e))+'</div><button class="btn sm" id="strst" type="button">Atur ulang setelan</button></div>';$('strst').onclick=()=>{try{localStorage.removeItem('rl-stg')}catch(_){}location.reload()}}};window.stStop=()=>{};
 })();

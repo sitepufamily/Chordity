@@ -5,6 +5,7 @@ const INS=[['gitar','Gitar',[40,45,50,55,59,64],'E A D G B E'],['ukulele','Ukule
 const IVN={0:'1',2:'2',3:'♭3',4:'3',5:'4',6:'♭5',7:'5',8:'♯5',9:'6',10:'♭7',11:'7',13:'♭9',14:'9',15:'♯9',17:'11',21:'13'};
 const AL={'':'mayor',maj:'mayor',major:'mayor',min:'m',minor:'m','-':'m',M7:'maj7','Δ':'maj7',maj7:'maj7',dom7:'7','°':'dim','ø':'m7b5','+':'aug',sus:'sus4',add:'add9','6/9':'69'};
 const st=Object.assign({i:'gitar',p:0},store.get('rl-chd',{}));
+if(!INS.some(x=>x[0]===st.i))st.i='gitar';st.p=Math.max(0,Math.floor(+st.p)||0);
 const sv=()=>store.set('rl-chd',st),md=(a,n)=>((a%n)+n)%n;
 let cur=null,V=[];
 const tp=()=>T.find(t=>t[0]===$('ct').value)||T[0],ro=()=>+$('cr').value;
