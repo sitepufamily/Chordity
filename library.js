@@ -3,7 +3,7 @@
 const ST=['belajar','latihan','siap'];
 let openSong=0,trans=0,editSong=0,fs=15,showC=true,showL=true,flat=false,asOn=false,asSpeed=4,asAcc=0,asLast=0,asRun=0,pvId=0,pvList=[],pvFs=18,wl=null,cols2=store.get('rl-cols',true);
 const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL={Db:'C#',Eb:'D#',Gb:'F#',Ab:'G#',Bb:'A#'};
-const CK=/^[A-G][#b]?(maj|min|m|dim|aug|sus|add|M)?\d*(\/[A-G][#b]?)?$/;
+const CK=/^[A-G][#b]?(maj|min|m|M|dim|aug|sus|add|°|ø|\+)?\d*(?:(?:maj|sus|add|aug|dim|b|#|\+)\d+|sus|\/9|\([^()\s]{1,8}\))*(\/[A-G][#b]?)?$/;
 const KL=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],FLN=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],FLATK=[1,3,5,8,10];
 const SEC=/^\s*(\[[^\]]+\]|(intro|verse|chorus|bridge|outro|refrain|reff?|bait|interlude|pre-?chorus|ending|coda|tag)\s*\d*\s*:?)\s*$/i;
 function tr1(n,d){n=FL[n]||n;const i=(SH.indexOf(n)+d+1200)%12;return flat?FLN[i]:SH[i]}

@@ -687,3 +687,21 @@ pre.chart .sb .u:last-child{margin-bottom:.3em}
 .tgcur{position:absolute;top:0;bottom:0;width:4ch;background:color-mix(in srgb,var(--brass) 28%,transparent);border-radius:4px;pointer-events:none;display:none;transition:left .06s}
 #tabgen,#stage{padding:4px 2px 28px}
 @media(max-width:640px){.pn{padding:12px}.kn{flex-wrap:wrap;gap:4px}.kn label{min-width:0;width:100%}.pn input[type=range]{max-width:none}.tm{font-size:1.1rem}.seg .btn{padding:7px 10px}}
+
+/* v43: impor file */
+.imp{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.imp small{color:var(--mute);line-height:1.45}
+.imp .row{justify-content:flex-start;margin:6px 0 2px}
+.imp.drag{outline:2px dashed var(--brass);outline-offset:6px;border-radius:12px}
+#impd{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+#impd[hidden]{display:none}
+.impbox{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.impmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.impl{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.impl input{width:100%;padding:8px 10px;color:var(--ink)}
+.impwarn{font-size:13px;line-height:1.5;color:var(--mute)}
+.impcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.impcols textarea,.impcols pre.chart{height:58vh;min-height:260px;overflow:auto;margin:0;font-size:13px}
+.impcols pre.chart{padding:10px;border-radius:12px;background:var(--panel)}
+@media (max-width:700px){.impmeta{grid-template-columns:1fr 1fr}.impcols{grid-template-columns:minmax(0,1fr)}.impcols textarea,.impcols pre.chart{height:40vh}}
+#impd .edtop .btn{white-space:nowrap;flex:none}
